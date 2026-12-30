@@ -1,0 +1,16 @@
+{
+  "name": "mindbody-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MindBody AI — Intelligent Mental Wellness & BMI Analysis Platform",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c green,cyan \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "node -e \"const { spawn } = require('child_process'); const p = spawn('.venv\\\\Scripts\\\\python.exe', ['-m', 'uvicorn', 'app.main:app', '--reload', '--port', '8000'], { cwd: 'backend', stdio: 'inherit' }); p.on('exit', (c) => process.exit(c ?? 0));\"",
+    "dev:frontend": "npm --prefix frontend run dev:only",
+    "build": "npm --prefix frontend run build",
+    "test:backend": "node -e \"const { spawnSync } = require('child_process'); const r = spawnSync('.venv\\\\Scripts\\\\python.exe', ['-m', 'pytest', '-v'], { cwd: 'backend', stdio: 'inherit' }); process.exit(r.status ?? 1);\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

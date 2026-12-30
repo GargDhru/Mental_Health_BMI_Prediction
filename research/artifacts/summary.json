@@ -1,0 +1,8 @@
+{
+  "cohort_n": 5068,
+  "positive_rate": 0.09056827150749802,
+  "best_experiment": 3,
+  "best_model": "logistic_regression",
+  "best_test_roc_auc": 0.6619117230972367,
+  "best_test_pr_auc": 0.17585789780769187
+}
